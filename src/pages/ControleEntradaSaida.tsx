@@ -11,6 +11,7 @@ import { NovaEntradaDialog } from '@/components/controle-entrada-saida/NovaEntra
 import { ExportOrdensButton } from '@/components/controle-entrada-saida/ExportOrdensButton';
 import { OrdensFilters } from '@/components/controle-entrada-saida/OrdensFilters';
 import { OrdensTable } from '@/components/controle-entrada-saida/OrdensTable';
+import { AuditoriaDialog } from '@/components/controle-entrada-saida/AuditoriaDialog';
 import { PAGE_SIZE } from '@/components/controle-entrada-saida/constants';
 
 export default function ControleEntradaSaida() {
