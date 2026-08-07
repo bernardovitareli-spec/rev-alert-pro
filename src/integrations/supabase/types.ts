@@ -320,6 +320,45 @@ export type Database = {
           },
         ]
       }
+      ordens_servico_auditoria: {
+        Row: {
+          acao: string
+          alteracoes: Json
+          created_at: string
+          id: string
+          ordem_servico_id: string | null
+          placa_serie: string | null
+          tag_obra: string | null
+          usuario_email: string | null
+          usuario_id: string | null
+          veiculo_id: string | null
+        }
+        Insert: {
+          acao: string
+          alteracoes?: Json
+          created_at?: string
+          id?: string
+          ordem_servico_id?: string | null
+          placa_serie?: string | null
+          tag_obra?: string | null
+          usuario_email?: string | null
+          usuario_id?: string | null
+          veiculo_id?: string | null
+        }
+        Update: {
+          acao?: string
+          alteracoes?: Json
+          created_at?: string
+          id?: string
+          ordem_servico_id?: string | null
+          placa_serie?: string | null
+          tag_obra?: string | null
+          usuario_email?: string | null
+          usuario_id?: string | null
+          veiculo_id?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
