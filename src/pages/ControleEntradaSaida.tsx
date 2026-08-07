@@ -11,6 +11,7 @@ import { NovaEntradaDialog } from '@/components/controle-entrada-saida/NovaEntra
 import { ExportOrdensButton } from '@/components/controle-entrada-saida/ExportOrdensButton';
 import { OrdensFilters } from '@/components/controle-entrada-saida/OrdensFilters';
 import { OrdensTable } from '@/components/controle-entrada-saida/OrdensTable';
+import { AuditoriaDialog } from '@/components/controle-entrada-saida/AuditoriaDialog';
 import { PAGE_SIZE } from '@/components/controle-entrada-saida/constants';
 
 export default function ControleEntradaSaida() {
@@ -65,6 +66,7 @@ export default function ControleEntradaSaida() {
             <p className="text-muted-foreground">Registre a entrada e saída de equipamentos na oficina</p>
           </div>
           <div className="flex items-center gap-2">
+            {isAdmin && <AuditoriaDialog veiculos={veiculos} />}
             <ExportOrdensButton filters={filters} />
             <NovaEntradaDialog onSuccess={() => refetch()} />
           </div>
