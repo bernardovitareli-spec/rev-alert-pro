@@ -66,6 +66,7 @@ export default function ControleEntradaSaida() {
             <p className="text-muted-foreground">Registre a entrada e saída de equipamentos na oficina</p>
           </div>
           <div className="flex items-center gap-2">
+            {isAdmin && <AuditoriaDialog veiculos={veiculos} />}
             <ExportOrdensButton filters={filters} />
             <NovaEntradaDialog onSuccess={() => refetch()} />
           </div>
