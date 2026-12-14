@@ -17,6 +17,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
 import { Empresa } from '@/types/fleet';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
 
 const empresaSchema = z.object({
   nome: z.string().trim().min(1, 'Nome é obrigatório').max(120, 'Máximo 120 caracteres'),
@@ -39,6 +40,7 @@ function EmpresaContratosRow({
   onDeleteEmpresa: (id: string) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const { data: isAdmin } = useIsAdmin();
   const [isContratoDialogOpen, setIsContratoDialogOpen] = useState(false);
   const [editingContrato, setEditingContrato] = useState<Contrato | null>(null);
 
@@ -136,7 +138,7 @@ function EmpresaContratosRow({
           {new Date(empresa.created_at).toLocaleDateString('pt-BR')}
         </TableCell>
         <TableCell className="text-right">
-          <div className="flex items-center justify-end gap-1">
+          {isAdmin && <div className="flex items-center justify-end gap-1">
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onEditEmpresa(empresa)} aria-label="Editar empresa">
               <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
@@ -146,7 +148,7 @@ function EmpresaContratosRow({
             <Button variant="outline" size="sm" className="text-xs h-8 ml-1" onClick={() => handleOpenContratoDialog()}>
               <Plus className="h-3 w-3 mr-1" /> Novo Contrato
             </Button>
-          </div>
+          </div>}
         </TableCell>
       </TableRow>
 
@@ -179,12 +181,14 @@ function EmpresaContratosRow({
                   {new Date(contrato.created_at).toLocaleDateString('pt-BR')}
                 </TableCell>
                 <TableCell className="text-right">
+                  {isAdmin && <>
                   <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleOpenContratoDialog(contrato)} aria-label="Editar contrato">
                     <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                   </Button>
                   <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleDeleteContrato(contrato.id)} aria-label="Excluir contrato">
                     <Trash2 className="h-3.5 w-3.5 text-destructive" aria-hidden="true" />
                   </Button>
+                  </>}
                 </TableCell>
               </TableRow>
             ))
@@ -301,6 +305,8 @@ export default function Empresas() {
     }
   };
 
+  const { data: isAdminPage } = useIsAdmin();
+
   const handleDelete = async (id: string) => {
     if (!confirm('Tem certeza que deseja excluir esta empresa? Todos os contratos vinculados também serão excluídos.')) return;
     try {
@@ -332,9 +338,11 @@ export default function Empresas() {
             <h1 className="text-3xl font-bold">Empresas</h1>
             <p className="text-muted-foreground">Gerencie as empresas e seus contratos</p>
           </div>
-          <Button onClick={() => handleOpenDialog()}>
-            <Plus className="h-4 w-4 mr-2" /> Nova Empresa
-          </Button>
+          {isAdminPage && (
+            <Button onClick={() => handleOpenDialog()}>
+              <Plus className="h-4 w-4 mr-2" /> Nova Empresa
+            </Button>
+          )}
         </div>
 
         <Card>

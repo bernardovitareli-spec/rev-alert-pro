@@ -178,6 +178,7 @@ describe('useMarcarRevisaoRealizada', () => {
       unidade: 'Km',
     });
     pushResponse('ordens_servico', null);
+    pushResponse('historico_revisoes', null); // checagem de duplicidade
     pushResponse('historico_revisoes', null, { message: 'permission denied' });
 
     const { result } = renderHook(() => useMarcarRevisaoRealizada(), { wrapper });
@@ -188,5 +189,22 @@ describe('useMarcarRevisaoRealizada', () => {
     // O update da revisao não deve ter ocorrido
     const update = calls.find((c) => c.table === 'revisoes' && c.op === 'update');
     expect(update).toBeUndefined();
+  });
+
+  it('não grava histórico duplicado quando já existe registro da revisão no mesmo dia', async () => {
+    pushResponse('revisoes', {
+      id: 'rev-4', veiculo_id: 'v-4', tipo_revisao_id: 't-4', oficina_id: null,
+      ordem_servico: null, nota_fiscal_url: null, observacoes: null, valor: null, unidade: 'Km',
+    });
+    pushResponse('ordens_servico', null);
+    pushResponse('historico_revisoes', { id: 'hist-existente' });
+    pushResponse('revisoes', null);
+
+    const { result } = renderHook(() => useMarcarRevisaoRealizada(), { wrapper });
+    result.current.mutate({ revisaoId: 'rev-4', kmAtual: 500, horaAtual: 0 });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    const insert = calls.find((c) => c.table === 'historico_revisoes' && c.op === 'insert');
+    expect(insert).toBeUndefined();
   });
 });

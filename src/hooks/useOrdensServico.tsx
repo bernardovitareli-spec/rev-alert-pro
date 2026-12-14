@@ -146,6 +146,11 @@ export function useCreateOrdemServico() {
       qc.invalidateQueries({ queryKey: ['ordens_servico'] });
       qc.invalidateQueries({ queryKey: ['ordens_servico_paginated'] });
       qc.invalidateQueries({ queryKey: ['veiculos'] });
+      qc.invalidateQueries({ queryKey: ['veiculo'] });
+      qc.invalidateQueries({ queryKey: ['revisoes'] });
+      qc.invalidateQueries({ queryKey: ['historico_revisoes'] });
+      qc.invalidateQueries({ queryKey: ['fleet_kpis'] });
+      qc.invalidateQueries({ queryKey: ['fleet_analytics'] });
     },
   });
 }
@@ -167,6 +172,11 @@ export function useUpdateOrdemServico() {
       qc.invalidateQueries({ queryKey: ['ordens_servico'] });
       qc.invalidateQueries({ queryKey: ['ordens_servico_paginated'] });
       qc.invalidateQueries({ queryKey: ['veiculos'] });
+      qc.invalidateQueries({ queryKey: ['veiculo'] });
+      qc.invalidateQueries({ queryKey: ['revisoes'] });
+      qc.invalidateQueries({ queryKey: ['historico_revisoes'] });
+      qc.invalidateQueries({ queryKey: ['fleet_kpis'] });
+      qc.invalidateQueries({ queryKey: ['fleet_analytics'] });
     },
   });
 }

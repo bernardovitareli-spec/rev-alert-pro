@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797248487202,
+      "tag": "0000_lote1_acesso_equipe_interna",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797248509923,
+      "tag": "0001_lote1_baixa_revisao_preventiva",
+      "breakpoints": true
+    }
+  ]
+}

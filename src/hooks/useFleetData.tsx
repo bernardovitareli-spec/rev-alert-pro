@@ -317,8 +317,19 @@ export function useMarcarRevisaoRealizada() {
         console.warn('Falha ao calcular tempo_servico_dias:', e);
       }
 
-      // 3) Inserir no histórico (executado antes do update para evitar perda de dados)
-      const { error: histError } = await supabase.from('historico_revisoes').insert({
+      // 3) Evitar duplicidade: se já existe histórico desta revisão na mesma data
+      // (ex.: gravado automaticamente pela saída da ordem preventiva), não insere de novo.
+      const { data: existente } = await supabase
+        .from('historico_revisoes')
+        .select('id')
+        .eq('revisao_id', revisao.id)
+        .eq('data_realizacao', hoje)
+        .limit(1)
+        .maybeSingle();
+
+      const { error: histError } = existente
+        ? { error: null }
+        : await supabase.from('historico_revisoes').insert({
         revisao_id: revisao.id,
         veiculo_id: revisao.veiculo_id,
         tipo_revisao_id: revisao.tipo_revisao_id,

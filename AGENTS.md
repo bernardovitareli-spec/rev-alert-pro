@@ -1,0 +1,2 @@
+- Access rules live in DB helpers `can_read_empresa()` / `can_write_operacional()` used by RLS; change them there, not per-policy — keeps all tables consistent.
+- Preventive-order → revision/history sync runs in DB trigger `baixa_revisao_preventiva` (idempotent via historico_revisoes.ordem_servico_id); frontend only invalidates queries — works for any write path.

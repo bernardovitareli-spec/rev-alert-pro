@@ -110,6 +110,7 @@ export type Database = {
           observacoes: string | null
           oficina_id: string | null
           ordem_servico: string | null
+          ordem_servico_id: string | null
           revisao_id: string | null
           tempo_servico_dias: number | null
           tipo_revisao_id: string
@@ -127,6 +128,7 @@ export type Database = {
           observacoes?: string | null
           oficina_id?: string | null
           ordem_servico?: string | null
+          ordem_servico_id?: string | null
           revisao_id?: string | null
           tempo_servico_dias?: number | null
           tipo_revisao_id: string
@@ -143,6 +145,7 @@ export type Database = {
           observacoes?: string | null
           oficina_id?: string | null
           ordem_servico?: string | null
+          ordem_servico_id?: string | null
           revisao_id?: string | null
           tempo_servico_dias?: number | null
           tipo_revisao_id?: string
@@ -155,6 +158,13 @@ export type Database = {
             columns: ["oficina_id"]
             isOneToOne: false
             referencedRelation: "oficinas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "historico_revisoes_ordem_servico_id_fkey"
+            columns: ["ordem_servico_id"]
+            isOneToOne: false
+            referencedRelation: "ordens_servico"
             referencedColumns: ["id"]
           },
           {
@@ -623,7 +633,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_read_empresa: { Args: { _empresa_id: string }; Returns: boolean }
+      can_write_operacional: { Args: { _empresa_id: string }; Returns: boolean }
       get_fleet_kpis: { Args: { p_empresa_id?: string }; Returns: Json }
+      get_fleet_kpis_internal: {
+        Args: { p_empresa_id?: string }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -633,6 +649,7 @@ export type Database = {
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_apontador: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_mc_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       ordem_servico_empresa_id: { Args: { _os_id: string }; Returns: string }
       revisao_empresa_id: { Args: { _revisao_id: string }; Returns: string }
       user_empresa_id: { Args: Record<PropertyKey, never>; Returns: string }
