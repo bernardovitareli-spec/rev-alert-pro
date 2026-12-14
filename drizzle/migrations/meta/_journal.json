@@ -15,6 +15,13 @@
       "when": 1797248509923,
       "tag": "0001_lote1_baixa_revisao_preventiva",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797248960197,
+      "tag": "0002_oficinas_select_restrito",
+      "breakpoints": true
     }
   ]
 }
